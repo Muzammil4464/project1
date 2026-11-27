@@ -1,29 +1,22 @@
+
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-    const primaryUri = process.env.DB_URI || process.env.MONGODB_URI;
-    const fallbackUri = 'mongodb://127.0.0.1:27017/foodprep';
+    const mongoUri = process.env.DB_URI || process.env.MONGODB_URI;
 
-    if (primaryUri) {
-        try {
-            await mongoose.connect(primaryUri, {
-                serverSelectionTimeoutMS: 5000,
-            });
-            console.log('MongoDB connected successfully via environment URI.');
-            return;
-        } catch (err) {
-            console.warn(`Primary MongoDB connection failed (${err.message}). Attempting fallback to local MongoDB...`);
-        }
+    if (!mongoUri) {
+        throw new Error('DB_URI or MONGODB_URI environment variable is missing.');
     }
 
     try {
-        await mongoose.connect(fallbackUri, {
-            serverSelectionTimeoutMS: 5000,
+        await mongoose.connect(mongoUri, {
+            serverSelectionTimeoutMS: 10000,
         });
-        console.log(`Connected to local MongoDB instance: ${fallbackUri}`);
-    } catch (fallbackErr) {
-        console.error('All MongoDB connection attempts failed:', fallbackErr.message);
-        throw fallbackErr;
+
+        console.log('MongoDB Atlas connected successfully.');
+    } catch (err) {
+        console.error('MongoDB connection failed:', err.message);
+        throw err;
     }
 };
 
