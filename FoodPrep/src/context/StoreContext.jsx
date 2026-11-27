@@ -4,11 +4,13 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
     // API URL configuration with dynamic environment fallback
-    const url = import.meta.env.VITE_API_URL || (
-        typeof window !== 'undefined' && window.location.hostname === 'localhost'
-            ? 'http://localhost:4000'
-            : 'https://food-delivery-backend-5b6g.onrender.com'
-    );
+    
+const url = import.meta.env.VITE_API_URL || (
+    typeof window !== 'undefined' && window.location.hostname === 'localhost'
+        ? 'http://localhost:4000'
+        : 'https://project1-production-256b4985.up.railway.app'
+);
+
 
     // State definitions
     const [food_list, setFoodList] = useState([]);
